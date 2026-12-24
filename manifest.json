@@ -1,0 +1,26 @@
+{
+  "name": "Cloud Nike — Console Cloud Gaming",
+  "short_name": "Cloud Nike",
+  "description": "Launcher mobile-first estilo console para Android com catálogo de 30 jogos, capas personalizáveis, atalhos para Xbox Cloud Gaming e GeForce NOW e configurador Sunshine/Moonlight.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#020816",
+  "theme_color": "#041029",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
