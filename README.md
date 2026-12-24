@@ -10,6 +10,8 @@ Esta pasta está pronta para hospedar o **site/launcher Cloud Nike** de graça n
 - `manifest.json` — configuração PWA para instalar no Android.
 - `sw.js` — cache offline para abrir rápido no celular.
 - `icon-192.png` e `icon-512.png` — ícones do aplicativo.
+- `server/setup-windows.ps1` — script PowerShell para configurar uma VM/PC Windows com Tailscale + Sunshine + Steam.
+- `server/setup-server.sh` — script Bash para configurar Ubuntu 24.04 com GPU NVIDIA.
 
 ## Como publicar grátis no GitHub Pages (pelo celular ou PC)
 1. Crie um repositório público no GitHub (ex.: `cloud-nike`).

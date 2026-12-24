@@ -1,4 +1,4 @@
-const CACHE_NAME = "cloud-nike-v1";
+const CACHE_NAME = "cloud-nike-v2";
 const ASSETS = [
   "./",
   "./index.html",

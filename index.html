@@ -425,10 +425,14 @@
         <div class="rounded-3xl ps-glass p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold text-white m-0">Script de Instalação (Ubuntu 24.04 + NVIDIA)</h2>
-              <p class="text-xs text-white/70 mt-1 mb-0">Cole no terminal SSH do servidor (ou pelo Termux no Android) para instalar Tailscale e Sunshine.</p>
+              <h2 id="scriptTitle" class="text-base font-bold text-white m-0">Script de Instalação (Windows / Linux)</h2>
+              <p id="scriptDesc" class="text-xs text-white/70 mt-1 mb-0">Escolha o sistema da sua máquina GPU para instalar Tailscale + Sunshine.</p>
             </div>
-            <button id="copyScriptBtn" class="h-9 px-4 rounded-full ps-btn-primary text-xs font-bold">Copiar Script</button>
+            <div class="flex items-center gap-2">
+              <button id="scriptWinBtn" onclick="setScriptOS('win')" class="h-8 px-3 rounded-full text-xs font-bold bg-white text-[#041029]">Windows</button>
+              <button id="scriptLinuxBtn" onclick="setScriptOS('linux')" class="h-8 px-3 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15">Ubuntu</button>
+              <button id="copyScriptBtn" class="h-8 px-3.5 rounded-full ps-btn-primary text-xs font-bold">Copiar</button>
+            </div>
           </div>
           <pre id="scriptOutput" class="rounded-2xl bg-black/50 border border-white/10 p-4 text-xs font-mono text-sky-100 overflow-x-auto leading-relaxed m-0"></pre>
         </div>
@@ -577,9 +581,9 @@
       { id: 3, title: "Cyberpunk 2077", genre: "RPG", store: "Steam / GOG", free: false, sizeGB: 70, gpu: "RTX 4060 / L4", compat: "linux", compatNote: "Proton OK (DLSS/RTX)", tier: "Ultra", art: "cyber", pos: "center 42%", filter: "contrast(1.1) saturate(1.25)", tint: "#eab308" },
       { id: 4, title: "Elden Ring", genre: "RPG", store: "Steam", free: false, sizeGB: 60, gpu: "RTX 3060 / L4", compat: "linux", compatNote: "Proton OK (60 FPS)", tier: "Pesado", art: "fantasy", pos: "center 35%", filter: "contrast(1.12) saturate(1.15)", tint: "#f59e0b" },
       { id: 5, title: "Counter-Strike 2", genre: "FPS", store: "Steam", free: true, sizeGB: 40, gpu: "RTX 3060 / T4", compat: "linux", compatNote: "Nativo Linux OK", tier: "Competitivo", art: "fps", pos: "center 38%", filter: "contrast(1.1) saturate(1.15)", tint: "#f97316" },
-      { id: 6, title: "Fortnite", genre: "FPS", store: "Epic Games", free: true, sizeGB: 75, gpu: "RTX 3060 / L4", compat: "windows", compatNote: "Windows ou xCloud/GFN (anti-cheat)", tier: "Competitivo", art: "cyber", pos: "center 20%", filter: "hue-rotate(-25deg) saturate(1.45) brightness(1.08)", tint: "#38bdf8" },
+      { id: 6, xcloudUrl: "https://www.xbox.com/pt-br/play/games/fortnite/bt5p2x999vh2", title: "Fortnite", genre: "FPS", store: "Epic Games", free: true, sizeGB: 75, gpu: "RTX 3060 / L4", compat: "windows", compatNote: "Windows ou xCloud/GFN (anti-cheat)", tier: "Competitivo", art: "cyber", pos: "center 20%", filter: "hue-rotate(-25deg) saturate(1.45) brightness(1.08)", tint: "#38bdf8" },
       { id: 7, title: "Valorant", genre: "FPS", store: "Riot Client", free: true, sizeGB: 35, gpu: "RTX 3060 / T4", compat: "windows", compatNote: "Exige Windows físico (Vanguard)", tier: "Competitivo", art: "fps", pos: "center 22%", filter: "hue-rotate(-40deg) saturate(1.35) contrast(1.15)", tint: "#f43f5e" },
-      { id: 8, title: "Call of Duty: Warzone", genre: "FPS", store: "Steam / Battle.net", free: true, sizeGB: 125, gpu: "RTX 3070 / L4", compat: "windows", compatNote: "Windows / xCloud / GFN (Ricochet)", tier: "Pesado", art: "fps", pos: "center 55%", filter: "saturate(0.85) contrast(1.18) brightness(0.95)", tint: "#84cc16" },
+      { id: 8, xcloudUrl: "https://www.xbox.com/pt-br/play", title: "Call of Duty: Warzone", genre: "FPS", store: "Steam / Battle.net", free: true, sizeGB: 125, gpu: "RTX 3070 / L4", compat: "windows", compatNote: "Windows / xCloud / GFN (Ricochet)", tier: "Pesado", art: "fps", pos: "center 55%", filter: "saturate(0.85) contrast(1.18) brightness(0.95)", tint: "#84cc16" },
       { id: 9, title: "Apex Legends", genre: "FPS", store: "Steam / EA", free: true, sizeGB: 75, gpu: "RTX 3060 / L4", compat: "windows", compatNote: "Windows / GFN (Linux bloqueado)", tier: "Competitivo", art: "fps", pos: "center 30%", filter: "hue-rotate(-22deg) saturate(1.5) contrast(1.1)", tint: "#ef4444" },
       { id: 10, title: "Genshin Impact", genre: "RPG", store: "Epic / HoYo", free: true, sizeGB: 90, gpu: "GTX 1660 / T4", compat: "linux", compatNote: "Proton OK / xCloud / GFN", tier: "Pesado", art: "adventure", pos: "center 28%", filter: "brightness(1.12) saturate(1.3) hue-rotate(8deg)", tint: "#2dd4bf" },
       { id: 11, title: "Honkai: Star Rail", genre: "RPG", store: "Epic / HoYo", free: true, sizeGB: 55, gpu: "GTX 1660 / T4", compat: "windows", compatNote: "Windows ou GFN / App Android", tier: "Médio", art: "cyber", pos: "center 18%", filter: "hue-rotate(25deg) brightness(1.06) saturate(1.25)", tint: "#60a5fa" },
@@ -829,10 +833,18 @@
             GPU sugerida: <strong class="text-white">${g.gpu}</strong> • ${g.compatNote}.
           </p>
           <div class="flex flex-wrap items-center gap-2.5 pt-1.5">
-            <button onclick="openDemo(${g.id})" class="ps-btn-primary h-11 px-6 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              Jogar Demo
-            </button>
+            ${g.xcloudUrl
+              ? `<a href="${g.xcloudUrl}" target="_blank" rel="noopener noreferrer" class="ps-btn-primary h-11 px-6 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  Jogar no Xbox Cloud ↗
+                </a>
+                <button onclick="openDemo(${g.id})" class="h-11 px-4 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold backdrop-blur transition-colors">
+                  Testar Controle
+                </button>`
+              : `<button onclick="openDemo(${g.id})" class="ps-btn-primary h-11 px-6 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  Simular Controle
+                </button>`}
             <button onclick="openGameModal(${g.id})" class="h-11 px-5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-semibold backdrop-blur transition-colors">
               Detalhes PC
             </button>
@@ -1024,8 +1036,9 @@
             <button onclick="launchReal(${g.id})" class="w-full h-11 rounded-full ps-btn-primary text-xs font-extrabold">
               ${hasHost ? `Conectar no Servidor (${state.server.host})` : "Configurar Servidor Real (Moonlight)"}
             </button>
+            ${g.xcloudUrl ? `<a href="${g.xcloudUrl}" target="_blank" rel="noopener noreferrer" class="w-full h-11 rounded-full bg-emerald-400 hover:bg-emerald-300 text-[#021b10] text-xs font-extrabold flex items-center justify-center">Jogar Grátis de Verdade no Xbox Cloud ↗</a>` : ""}
             <button onclick="openDemo(${g.id})" class="w-full h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold">
-              Abrir Demo com Controle Touch
+              Simular Controle Touch (Demo)
             </button>
             <div class="grid grid-cols-2 gap-2">
               <a href="https://www.xbox.com/pt-br/play" target="_blank" rel="noopener noreferrer" class="h-9 px-2 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-100 text-xs font-semibold flex items-center justify-center text-center">
@@ -1162,9 +1175,38 @@
           `).join("");
     }
 
+    let scriptOS = "win";
+    function setScriptOS(os) {
+      scriptOS = os;
+      document.getElementById("scriptWinBtn").className = os === "win"
+        ? "h-8 px-3 rounded-full text-xs font-bold bg-white text-[#041029]"
+        : "h-8 px-3 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15";
+      document.getElementById("scriptLinuxBtn").className = os === "linux"
+        ? "h-8 px-3 rounded-full text-xs font-bold bg-white text-[#041029]"
+        : "h-8 px-3 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15";
+      renderScript();
+    }
+
     function renderScript() {
       const { res, fps, bitrate } = state.server;
-      document.getElementById("scriptOutput").textContent = `#!/usr/bin/env bash
+      if (scriptOS === "win") {
+        document.getElementById("scriptTitle").textContent = "Script Windows PowerShell (Tailscale + Sunshine + Steam)";
+        document.getElementById("scriptDesc").textContent = "Abra o PowerShell como Administrador na sua VM/PC Windows e cole:";
+        document.getElementById("scriptOutput").textContent = `# Cloud Nike — Setup Windows (VM GPU ou PC Windows)
+# Execute no PowerShell como Administrador:
+winget install -e --id Tailscale.Tailscale --accept-package-agreements --accept-source-agreements
+winget install -e --id LizardByte.Sunshine --accept-package-agreements --accept-source-agreements
+winget install -e --id Valve.Steam --accept-package-agreements --accept-source-agreements
+
+# Depois:
+# 1. Entre no Tailscale com a mesma conta do Android e rode: tailscale ip -4
+# 2. Salve o IP na aba Servidor do Cloud Nike e adicione no app Moonlight
+# 3. Aprove o PIN em https://localhost:47990
+# Perfil Moonlight sugerido: ${res} @ ${fps} FPS (${bitrate} Mbps)`;
+      } else {
+        document.getElementById("scriptTitle").textContent = "Script Ubuntu 24.04 + NVIDIA (Tailscale + Sunshine)";
+        document.getElementById("scriptDesc").textContent = "Cole no terminal SSH do servidor (ou pelo Termux no Android):";
+        document.getElementById("scriptOutput").textContent = `#!/usr/bin/env bash
 # Cloud Nike — Setup Ubuntu 24.04 + NVIDIA + Sunshine + Tailscale
 set -euo pipefail
 
@@ -1180,6 +1222,7 @@ sudo apt-get install -y /tmp/sunshine.deb
 
 echo "Perfil Moonlight Android: ${res} @ ${fps} FPS (${bitrate} Mbps)"
 echo "Abra https://<IP-TAILSCALE>:47990 para parear o PIN."`;
+      }
     }
 
     function renderChecklist() {
